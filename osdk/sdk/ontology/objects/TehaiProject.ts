@@ -2,8 +2,9 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TehaiTimeEntry } from './TehaiTimeEntry.js';
-import type { TehaiInvoiceDraft } from './TehaiInvoiceDraft.js';
 import type { TehaiStaffingAssignment } from './TehaiStaffingAssignment.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -20,19 +21,22 @@ import type {
 export namespace TehaiProject {
   export type PropertyKeys =
     | 'budgetCeiling'
-    | 'clientOrganization'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
     | 'projectName'
-    | 'status'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly invoiceDrafts: TehaiInvoiceDraft.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly staffingAssignments: TehaiStaffingAssignment.ObjectSet;
     readonly timeEntries: TehaiTimeEntry.ObjectSet;
   }
@@ -47,9 +51,9 @@ export namespace TehaiProject {
     /**
      *   property status: active
      *
-     *   display name: 'ClientOrganization'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly clientOrganization: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -83,15 +87,27 @@ export namespace TehaiProject {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ProjectName'
      */
     readonly projectName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -134,8 +150,8 @@ export interface TehaiProject extends $ObjectTypeDefinition {
     strictProps: TehaiProject.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiProject';
-    description: 'A professional-services engagement that groups time entries, staffing assignments, and invoice drafts under a single governed scope.';
-    displayName: '手配案件';
+    description: 'A billable engagement that groups time entries, staffing assignments, and invoices under a single scope.';
+    displayName: 'Project';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -143,13 +159,14 @@ export interface TehaiProject extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      invoiceDrafts: $ObjectMetadata.Link<TehaiInvoiceDraft, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       staffingAssignments: $ObjectMetadata.Link<TehaiStaffingAssignment, true>;
       timeEntries: $ObjectMetadata.Link<TehaiTimeEntry, true>;
     };
@@ -166,9 +183,9 @@ export interface TehaiProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ClientOrganization'
+       *   display name: 'CanonicalTargetId'
        */
-      clientOrganization: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +219,27 @@ export interface TehaiProject extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ProjectName'
        */
       projectName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

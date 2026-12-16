@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TehaiProject } from './TehaiProject.js';
+import type { TehaiRateCard } from './TehaiRateCard.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,42 +18,51 @@ import type {
 
 export namespace TehaiStaffingAssignment {
   export type PropertyKeys =
-    | 'allocatedHours'
-    | 'assignedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'effectiveFrom'
+    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'roleTitle'
+    | 'ontologyVerificationState'
+    | 'personName'
+    | 'rateCardId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'utilizationPercent'
-    | 'validationDigest'
-    | 'workerId';
+    | 'validationDigest';
 
   export interface Links {
     readonly project: $SingleLinkAccessor<TehaiProject>;
+    readonly rateCard: TehaiRateCard.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AllocatedHours'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly allocatedHours: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'AssignedAt'
-     */
-    readonly assignedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveFrom'
+     */
+    readonly effectiveFrom: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EffectiveTo'
+     */
+    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +90,27 @@ export namespace TehaiStaffingAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'RoleTitle'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly roleTitle: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PersonName'
+     */
+    readonly personName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RateCardId'
+     */
+    readonly rateCardId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,21 +120,9 @@ export namespace TehaiStaffingAssignment {
     /**
      *   property status: active
      *
-     *   display name: 'UtilizationPercent'
-     */
-    readonly utilizationPercent: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerId'
-     */
-    readonly workerId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,8 +153,8 @@ export interface TehaiStaffingAssignment extends $ObjectTypeDefinition {
     strictProps: TehaiStaffingAssignment.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiStaffingAssignment';
-    description: 'An assignment of a person to a project role, balancing capacity against demand as governed by the shiwake module.';
-    displayName: '配置決定';
+    description: 'Links a person to a project at a specific rate, forming the capacity-demand contract.';
+    displayName: 'Staffing Assignment';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,13 +162,14 @@ export interface TehaiStaffingAssignment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       project: $ObjectMetadata.Link<TehaiProject, false>;
+      rateCard: $ObjectMetadata.Link<TehaiRateCard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,21 +178,27 @@ export interface TehaiStaffingAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AllocatedHours'
+       *   display name: 'CanonicalTargetId'
        */
-      allocatedHours: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'AssignedAt'
-       */
-      assignedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveFrom'
+       */
+      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EffectiveTo'
+       */
+      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +226,27 @@ export interface TehaiStaffingAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoleTitle'
+       *   display name: 'OntologyVerificationState'
        */
-      roleTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PersonName'
+       */
+      personName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RateCardId'
+       */
+      rateCardId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,21 +256,9 @@ export interface TehaiStaffingAssignment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UtilizationPercent'
-       */
-      utilizationPercent: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerId'
-       */
-      workerId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TehaiStaffingAssignment';
     status: 'ACTIVE';

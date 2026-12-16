@@ -1,10 +1,10 @@
 {
   "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tehai-v1",
   "ontologyApiName": "cloudItonamiAppItonamiTehai",
-  "ontologySha256": "f5020270773755dcf34286511e864ad19e4e4d9803b1a630f7524d29029e1a1c",
-  "ontologyMetadataSha256": "c02b5848d3eff4b36ed8e008f9b5d379cd5931aca023bff2f12792f858bd65c6",
-  "sdkTreeSha256": "c95b7419959a9b56de64e9df35495c6a994b32de8c4752d772c50d8f71cd5e4f",
-  "fileCount": 19,
+  "ontologySha256": "9eb85e089971d1efbfdc1c9e4a46693d3b4c753652d5c8222664684c013d1a32",
+  "ontologyMetadataSha256": "b3391581329de34aba854d38db7f7aad5f8c7f73e1b8ba28758a8b9e2ea7ef3e",
+  "sdkTreeSha256": "2fd53dc52e1b2be6920ce5afed1b3811d2b533b6bbfa1c468292ddc9cbe2b036",
+  "fileCount": 21,
   "files": [
     {
       "path": "sdk/OntologyMetadata.ts",
@@ -12,7 +12,7 @@
     },
     {
       "path": "sdk/index.ts",
-      "sha256": "1e1fb44768525a70a49fa33d80f595b3a65d9a579409378c22738fde6bce5261"
+      "sha256": "26f6cdb2420717a366db5c22468ca5c1adc92f4b8833c7552c6bf0e91474d11d"
     },
     {
       "path": "sdk/ontology/actions.ts",
@@ -20,23 +20,23 @@
     },
     {
       "path": "sdk/ontology/actions/appendAuditLedgerEntry.ts",
-      "sha256": "4a7bee3752bac7b55495af842027f4e82b7b43c7d17d3248b3997ce75c55608a"
+      "sha256": "6c72020399876e5a029f98335955d05db481db775587dbf7f9886d4acd01f72f"
     },
     {
       "path": "sdk/ontology/actions/approveTimeEntry.ts",
-      "sha256": "e083a57b2e7d1184b6fc481be592b9aeb399352dde0accfa1e26246abe81cfbf"
+      "sha256": "a67d16e0164e66f27befc2612b1bbb216a7674e605c72fbe8cd061f971a0cf95"
     },
     {
       "path": "sdk/ontology/actions/assignPersonToProject.ts",
-      "sha256": "fe6210d9145f2ce666cfca2c0f6fb4f9741255a9c476b7a072991461ff5210bb"
+      "sha256": "9aa530631aff994a7e905264360371d3ee1c672a071771c5ff01499db7c11c17"
     },
     {
       "path": "sdk/ontology/actions/draftInvoiceFromApprovedTime.ts",
-      "sha256": "d2aa9fe87841a4bde89775349beb53ecff969628768ab6b8904d16d815075310"
+      "sha256": "30c3abe5f8f0398544aa51ec55250deda19d5934ab80056bd6b270c613a01ac1"
     },
     {
       "path": "sdk/ontology/actions/governorReviewInvoice.ts",
-      "sha256": "978dd2ec464bfc66818ae8450560a5cec73f647673afbd12d9df48315fa695c3"
+      "sha256": "3d670ba91b10d20ea43c22aa9af79f3f31553c5e96da0e99f759bd1407ae6e89"
     },
     {
       "path": "sdk/ontology/agents.ts",
@@ -48,35 +48,43 @@
     },
     {
       "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
-      "sha256": "450a68752746ed5eac02d71502a60d681647349b27651b89da0efeb7d9dfd273"
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
     },
     {
       "path": "sdk/ontology/objects.ts",
-      "sha256": "fc8c41e7cc44adc4bb992ba4283fae3f042368a00b2a499ee10c1888ea16b668"
+      "sha256": "9949a61764e2218a6b57762bb1ef576d3b178a7f9fc0d6147bea2ef877ca2440"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "c7fbcedae70f19105937a41869bc619ab1d9985e2080b8181ca9b6ad0d6f218d"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "f24e1bfebd83ca319a9a1f7edf6c76e366caeca4c6d68f547e1f9fdedb258f27"
     },
     {
       "path": "sdk/ontology/objects/TehaiAuditLedgerEntry.ts",
-      "sha256": "819f2a746d6cff78a2bb41c15f8ade3638496ad2946f6ada78da744995f1a30d"
+      "sha256": "4222b01d5d93c7e14fc4760939b90857eee10110a047591a49bcda262f7e5e88"
     },
     {
       "path": "sdk/ontology/objects/TehaiInvoiceDraft.ts",
-      "sha256": "cff5d43681aca2ca642da5ef38969d6febea9fca9363fc073a29a7574284bedf"
+      "sha256": "b6c73e9b57c092b7bcb98233c305faf9bcfd7f9cea127f2ced58c4612a1f54fc"
     },
     {
       "path": "sdk/ontology/objects/TehaiProject.ts",
-      "sha256": "8cd6827c05c37a0022c5f20f6dbce5676ecacbeec53dfb9c899b59658e33eb36"
+      "sha256": "d7e94c27592579eae2d3f48fdd1e2d466a9b9fd64642ab6d7f1d3c88f43a7427"
     },
     {
       "path": "sdk/ontology/objects/TehaiRateCard.ts",
-      "sha256": "6e2ef82205432c1884adf173897f5412e43999db7a1034af45c74cc2fe11ae73"
+      "sha256": "8210f14740244ef515240fdeae77a548ff1786ea237f0c7bc89f3bbfb18d5ca8"
     },
     {
       "path": "sdk/ontology/objects/TehaiStaffingAssignment.ts",
-      "sha256": "79c72e710eb0e3dedb4adcd91986d6a6bab235edab51325ad89855ecc7d55d2f"
+      "sha256": "cbcb747b70843cb5ce20ad9631bd461c3becf42c9fe5412a8d2699687eb3a5fd"
     },
     {
       "path": "sdk/ontology/objects/TehaiTimeEntry.ts",
-      "sha256": "05c1da129095790734d0929e99713a45067c94951563be0e02f63d9b14ff19e0"
+      "sha256": "d5c1063b1ab38c5b9f7e00b319bff76dc1369bccf9de3056693314f685e7d6da"
     },
     {
       "path": "sdk/ontology/queries.ts",

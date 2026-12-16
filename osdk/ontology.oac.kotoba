@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-tehai")
   (:iri-base "https://itonami.cloud/ns/tehai-professional-services#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :tehai-professional-services/TehaiProject
     (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/projectName :tehai-professional-services/clientOrganization :tehai-professional-services/status :tehai-professional-services/budgetCeiling])
-    (:invariant "No invoice draft may be committed or approved without passing through the governor; HOLD verdicts are terminal until explicitly overridden b")
-    (:meaning "Independent governance authority that reviews every invoice draft before release, enforcing budget ceilings, actor correctness, and tax comp"))
-
-  (class :tehai-professional-services/TehaiTimeEntry
-    (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
-    (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/workerId :tehai-professional-services/hoursWorked :tehai-professional-services/rateCardId :tehai-professional-services/approvalState :tehai-professional-services/loggedAt])
-    (:invariant "The advisor may propose but never commit; its output is always a draft subject to governor review.")
-    (:meaning "LLM-driven advisory agent that drafts invoices from approved time entries, applying rate cards, proration, and margin calculations."))
-
-  (class :tehai-professional-services/TehaiInvoiceDraft
-    (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
-    (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/invoiceNumber :tehai-professional-services/totalAmount :tehai-professional-services/taxAmount :tehai-professional-services/governorVerdict :tehai-professional-services/draftedAt])
-    (:invariant "Handoffs are one-directional (advisor → governor); the governor never writes back to the advisor's working state.")
-    (:meaning "Coordination boundary between the advisor and governor, ensuring clean state transfer and preventing direct mutation of ledger entries."))
-
-  (class :tehai-professional-services/TehaiRateCard
-    (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
-    (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/roleLevel :tehai-professional-services/hourlyRate :tehai-professional-services/effectiveFrom :tehai-professional-services/effectiveTo])
-    (:invariant "No assignment may exceed the worker's declared capacity; utilization above 85% triggers a soft warning but does not block.")
-    (:meaning "Capacity-demand matching module that determines staffing feasibility and utilization thresholds before assignment."))
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/projectName :tehai-professional-services/budgetCeiling :tehai-professional-services/isActive])
+    (:invariant "Every action must carry a valid caller identity from TEHAI_CALLER_ALLOWLIST or the request is refused with 503.")
+    (:meaning "Initiates domain actions (time entry, staffing, invoice drafting) on behalf of an authenticated caller."))
 
   (class :tehai-professional-services/TehaiStaffingAssignment
     (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/workerId :tehai-professional-services/roleTitle :tehai-professional-services/allocatedHours :tehai-professional-services/utilizationPercent :tehai-professional-services/assignedAt])
-    (:invariant "The store must reject any mutation that would alter an existing audit ledger entry; only appends are permitted.")
-    (:meaning "Persistence layer for project, time entry, and invoice state, with contract tests ensuring append-only semantics for the audit ledger."))
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/personName :tehai-professional-services/rateCardId :tehai-professional-services/effectiveFrom :tehai-professional-services/effectiveTo])
+    (:invariant "Advisor output is advisory only; no state mutation occurs without governor approval.")
+    (:meaning "LLM-backed advisor that proposes invoice drafts and staffing recommendations."))
+
+  (class :tehai-professional-services/TehaiTimeEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tehai-professional-services/entityId)
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/hoursWorked :tehai-professional-services/isApproved :tehai-professional-services/entryDate :tehai-professional-services/notes])
+    (:invariant "The governor must be a separate process from the advisor; no single actor may both draft and commit.")
+    (:meaning "Independent governance agent that reviews, redrafts, and commits or holds every invoice draft."))
+
+  (class :tehai-professional-services/TehaiInvoiceDraft
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tehai-professional-services/entityId)
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/totalAmount :tehai-professional-services/taxAmount :tehai-professional-services/governorVerdict :tehai-professional-services/draftedAt])
+    (:invariant "A draft cannot reach the governor until the advisor has produced a complete proposal with all line items.")
+    (:meaning "Manages the transition between advisor proposal and governor review."))
+
+  (class :tehai-professional-services/TehaiRateCard
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :tehai-professional-services/entityId)
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/rateTier :tehai-professional-services/hourlyRate :tehai-professional-services/isCurrent :tehai-professional-services/effectiveFrom])
+    (:invariant "No action may proceed if the caller's DID is not in the allowlist or the project belongs to a different organization.")
+    (:meaning "Boundary enforcement layer that validates caller identity, project ownership, and rate card currency."))
 
   (class :tehai-professional-services/TehaiAuditLedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:tehai-professional-services/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :tehai-professional-services/entityId)
-    (:required [:tehai-professional-services/entityId :tehai-professional-services/eventType :tehai-professional-services/actorId :tehai-professional-services/payloadHash :tehai-professional-services/recordedAt])
-    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "An append-only ledger record capturing every governor decision, handoff, and mutation for full traceability."))
+    (:required [:tehai-professional-services/entityId :tehai-professional-services/actionName :tehai-professional-services/actorId :tehai-professional-services/occurredAt :tehai-professional-services/payloadDigest])
+    (:invariant "Ledger entries are append-only; no update or delete operation is permitted on existing entries.")
+    (:meaning "Persistence layer for ontology objects and the append-only audit ledger."))
 
-  (relation :tehai-professional-services/projectTimeEntries
+  (relation :tehai-professional-services/projectHasTimeEntry
     (:from :tehai-professional-services/TehaiProject)
     (:to :tehai-professional-services/TehaiTimeEntry)
     (:foreign-key :tehai-professional-services/entityId))
 
-  (relation :tehai-professional-services/projectInvoiceDrafts
-    (:from :tehai-professional-services/TehaiProject)
-    (:to :tehai-professional-services/TehaiInvoiceDraft)
-    (:foreign-key :tehai-professional-services/entityId))
-
-  (relation :tehai-professional-services/timeEntryRateCards
-    (:from :tehai-professional-services/TehaiTimeEntry)
-    (:to :tehai-professional-services/TehaiRateCard)
-    (:foreign-key :tehai-professional-services/entityId))
-
-  (relation :tehai-professional-services/projectStaffingAssignments
+  (relation :tehai-professional-services/projectHasStaffingAssignment
     (:from :tehai-professional-services/TehaiProject)
     (:to :tehai-professional-services/TehaiStaffingAssignment)
     (:foreign-key :tehai-professional-services/entityId))
 
-  (relation :tehai-professional-services/invoiceAuditEntries
+  (relation :tehai-professional-services/staffingAssignmentUsesRateCard
+    (:from :tehai-professional-services/TehaiStaffingAssignment)
+    (:to :tehai-professional-services/TehaiRateCard)
+    (:foreign-key :tehai-professional-services/entityId))
+
+  (relation :tehai-professional-services/timeEntryFeedsInvoiceDraft
+    (:from :tehai-professional-services/TehaiTimeEntry)
+    (:to :tehai-professional-services/TehaiInvoiceDraft)
+    (:foreign-key :tehai-professional-services/entityId))
+
+  (relation :tehai-professional-services/invoiceDraftRecordedInLedger
     (:from :tehai-professional-services/TehaiInvoiceDraft)
     (:to :tehai-professional-services/TehaiAuditLedgerEntry)
     (:foreign-key :tehai-professional-services/entityId))
 
-  (action :tehai-professional-services/draft-invoice-from-approved-time
-    (:target :tehai-professional-services/TehaiInvoiceDraft)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Generate an invoice draft from all approved time entries for a project using the PSA capability library."))
+  (cross-relation :tehai-professional-services/tehaiProfessionalServicesToRepositoryAnchor
+    (:from :tehai-professional-services/TehaiProject)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :tehai-professional-services/repositoryAnchorId))
 
-  (action :tehai-professional-services/governor-review-invoice
-    (:target :tehai-professional-services/TehaiInvoiceDraft)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict."))
-
-  (action :tehai-professional-services/assign-person-to-project
-    (:target :tehai-professional-services/TehaiStaffingAssignment)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Allocate a person to a project role, checking capacity against demand via the shiwake module."))
+  (cross-relation :tehai-professional-services/tehaiProfessionalServicesToCanonicalParent
+    (:from :tehai-professional-services/TehaiProject)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :tehai-professional-services/canonicalTargetId))
 
   (action :tehai-professional-services/approve-time-entry
     (:target :tehai-professional-services/TehaiTimeEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Mark a time entry as approved, making it eligible for inclusion in invoice drafting."))
+    (:meaning "Marks a time entry as approved, making it eligible for inclusion in an invoice draft."))
+
+  (action :tehai-professional-services/assign-person-to-project
+    (:target :tehai-professional-services/TehaiStaffingAssignment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a staffing assignment linking a person to a project at a given rate card."))
+
+  (action :tehai-professional-services/draft-invoice-from-approved-time
+    (:target :tehai-professional-services/TehaiInvoiceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assembles an invoice draft from all approved time entries for a project, computing totals and tax."))
+
+  (action :tehai-professional-services/governor-review-invoice
+    (:target :tehai-professional-services/TehaiInvoiceDraft)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD."))
 
   (action :tehai-professional-services/append-audit-ledger-entry
     (:target :tehai-professional-services/TehaiAuditLedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Append an immutable record to the audit ledger capturing a governance event."))
+    (:meaning "Appends an immutable record to the audit ledger capturing an action, actor, and payload digest."))
 
 )

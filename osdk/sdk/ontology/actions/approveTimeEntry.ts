@@ -11,8 +11,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace approveTimeEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalState: {
-      displayName: 'ApprovalState';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -35,6 +35,12 @@ export namespace approveTimeEntry {
       nullable: false;
       type: 'string';
     };
+    entryDate: {
+      displayName: 'EntryDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -53,16 +59,28 @@ export namespace approveTimeEntry {
       nullable: false;
       type: 'double';
     };
-    loggedAt: {
-      displayName: 'LoggedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    rateCardId: {
-      displayName: 'RateCardId';
+    isApproved: {
+      displayName: 'IsApproved';
       multiplicity: false;
       nullable: false;
+      type: 'boolean';
+    };
+    notes: {
+      displayName: 'Notes';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -77,19 +95,13 @@ export namespace approveTimeEntry {
       nullable: false;
       type: 'string';
     };
-    workerId: {
-      displayName: 'WorkerId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
   };
 
   /**
-   * Mark a time entry as approved, making it eligible for inclusion in invoice drafting.
+   * Marks a time entry as approved, making it eligible for inclusion in an invoice draft.
    */
   export interface Params {
-    readonly approvalState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -97,27 +109,31 @@ export namespace approveTimeEntry {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly entryDate: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly hoursWorked: ActionParam.PrimitiveType<'double'>;
 
-    readonly loggedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly isApproved: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly rateCardId: ActionParam.PrimitiveType<'string'>;
+    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly workerId: ActionParam.PrimitiveType<'string'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Mark a time entry as approved, making it eligible for inclusion in invoice drafting.
+     * Marks a time entry as approved, making it eligible for inclusion in an invoice draft.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: approveTimeEntry.Params,
@@ -132,29 +148,31 @@ export namespace approveTimeEntry {
 }
 
 /**
- * Mark a time entry as approved, making it eligible for inclusion in invoice drafting.
+ * Marks a time entry as approved, making it eligible for inclusion in an invoice draft.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [approvalState]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} entryDate
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"double">} hoursWorked
- * @param {ActionParam.PrimitiveType<"timestamp">} [loggedAt]
- * @param {ActionParam.PrimitiveType<"string">} rateCardId
+ * @param {ActionParam.PrimitiveType<"boolean">} isApproved
+ * @param {ActionParam.PrimitiveType<"string">} [notes]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} workerId
  */
 export interface approveTimeEntry extends ActionDefinition<approveTimeEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'approveTimeEntry';
-    description: 'Mark a time entry as approved, making it eligible for inclusion in invoice drafting.';
+    description: 'Marks a time entry as approved, making it eligible for inclusion in an invoice draft.';
     displayName: 'Approve Time Entry';
     modifiedEntities: {
       TehaiTimeEntry: {

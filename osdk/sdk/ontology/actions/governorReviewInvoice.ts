@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace governorReviewInvoice {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -50,13 +56,19 @@ export namespace governorReviewInvoice {
     governorVerdict: {
       displayName: 'GovernorVerdict';
       multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    invoiceNumber: {
-      displayName: 'InvoiceNumber';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     taxAmount: {
@@ -86,9 +98,11 @@ export namespace governorReviewInvoice {
   };
 
   /**
-   * Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.
+   * Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly draftedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
@@ -101,9 +115,11 @@ export namespace governorReviewInvoice {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly governorVerdict?: ActionParam.PrimitiveType<'string'> | null;
+    readonly governorVerdict: ActionParam.PrimitiveType<'string'>;
 
-    readonly invoiceNumber: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly taxAmount: ActionParam.PrimitiveType<'double'>;
 
@@ -117,7 +133,7 @@ export namespace governorReviewInvoice {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.
+     * Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: governorReviewInvoice.Params,
@@ -132,20 +148,22 @@ export namespace governorReviewInvoice {
 }
 
 /**
- * Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.
+ * Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [draftedAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [governorVerdict]
- * @param {ActionParam.PrimitiveType<"string">} invoiceNumber
+ * @param {ActionParam.PrimitiveType<"string">} governorVerdict
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"double">} taxAmount
  * @param {ActionParam.PrimitiveType<"double">} totalAmount
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
@@ -154,8 +172,8 @@ export namespace governorReviewInvoice {
 export interface governorReviewInvoice extends ActionDefinition<governorReviewInvoice.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'governorReviewInvoice';
-    description: 'Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.';
-    displayName: 'Governor Review';
+    description: 'Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.';
+    displayName: 'Governor Review Invoice';
     modifiedEntities: {
       TehaiInvoiceDraft: {
         created: true;

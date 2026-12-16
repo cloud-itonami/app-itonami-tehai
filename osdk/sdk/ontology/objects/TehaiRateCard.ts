@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TehaiTimeEntry } from './TehaiTimeEntry.js';
+import type { TehaiStaffingAssignment } from './TehaiStaffingAssignment.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +17,32 @@ import type {
 
 export namespace TehaiRateCard {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'effectiveFrom'
-    | 'effectiveTo'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'hourlyRate'
-    | 'roleLevel'
+    | 'isCurrent'
+    | 'ontologyVerificationState'
+    | 'rateTier'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly timeEntries: $SingleLinkAccessor<TehaiTimeEntry>;
+    readonly staffingAssignments: $SingleLinkAccessor<TehaiStaffingAssignment>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +55,6 @@ export namespace TehaiRateCard {
      *   display name: 'EffectiveFrom'
      */
     readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveTo'
-     */
-    readonly effectiveTo: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -85,9 +88,27 @@ export namespace TehaiRateCard {
     /**
      *   property status: active
      *
-     *   display name: 'RoleLevel'
+     *   display name: 'IsCurrent'
      */
-    readonly roleLevel: $PropType['string'] | undefined;
+    readonly isCurrent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RateTier'
+     */
+    readonly rateTier: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface TehaiRateCard extends $ObjectTypeDefinition {
     strictProps: TehaiRateCard.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiRateCard';
-    description: 'A rate card defining hourly billing rates by role and seniority, used by the PSA capability library for cost and margin arithmetic.';
-    displayName: '単価表';
+    description: 'A pricing schedule defining hourly rates by role or seniority level.';
+    displayName: 'Rate Card';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +160,24 @@ export interface TehaiRateCard extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      timeEntries: $ObjectMetadata.Link<TehaiTimeEntry, false>;
+      staffingAssignments: $ObjectMetadata.Link<TehaiStaffingAssignment, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +190,6 @@ export interface TehaiRateCard extends $ObjectTypeDefinition {
        *   display name: 'EffectiveFrom'
        */
       effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveTo'
-       */
-      effectiveTo: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,9 +223,27 @@ export interface TehaiRateCard extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RoleLevel'
+       *   display name: 'IsCurrent'
        */
-      roleLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      isCurrent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RateTier'
+       */
+      rateTier: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
