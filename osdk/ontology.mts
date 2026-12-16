@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,144 +34,116 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-tehai under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
 export const objTehaiProject = defineObject({
   apiName: "TehaiProject",
-  displayName: "手配案件",
-  pluralDisplayName: "手配案件s",
-  description: "A professional-services engagement that groups time entries, staffing assignments, and invoice drafts under a single governed scope.",
+  displayName: "Project",
+  pluralDisplayName: "Projects",
+  description: "A billable engagement that groups time entries, staffing assignments, and invoices under a single scope.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     projectName: str(),
-    clientOrganization: str(),
-    status: str(),
     budgetCeiling: dbl(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTehaiTimeEntry = defineObject({
-  apiName: "TehaiTimeEntry",
-  displayName: "工数記録",
-  pluralDisplayName: "工数記録s",
-  description: "An approved time record against a project, serving as the raw input for invoice drafting and margin calculation.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    workerId: str(),
-    hoursWorked: dbl(),
-    rateCardId: str(),
-    approvalState: str(),
-    loggedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTehaiInvoiceDraft = defineObject({
-  apiName: "TehaiInvoiceDraft",
-  displayName: "請求書草案",
-  pluralDisplayName: "請求書草案s",
-  description: "A draft invoice produced by the TehaiAdvisor from approved time entries, subject to governor review before release.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    invoiceNumber: str(),
-    totalAmount: dbl(),
-    taxAmount: dbl(),
-    governorVerdict: str(),
-    draftedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
-export const objTehaiRateCard = defineObject({
-  apiName: "TehaiRateCard",
-  displayName: "単価表",
-  pluralDisplayName: "単価表s",
-  description: "A rate card defining hourly billing rates by role and seniority, used by the PSA capability library for cost and margin arithmetic.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    roleLevel: str(),
-    hourlyRate: dbl(),
-    effectiveFrom: ts(),
-    effectiveTo: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isActive: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,23 +151,103 @@ export const objTehaiRateCard = defineObject({
 
 export const objTehaiStaffingAssignment = defineObject({
   apiName: "TehaiStaffingAssignment",
-  displayName: "配置決定",
-  pluralDisplayName: "配置決定s",
-  description: "An assignment of a person to a project role, balancing capacity against demand as governed by the shiwake module.",
+  displayName: "Staffing Assignment",
+  pluralDisplayName: "Staffing Assignments",
+  description: "Links a person to a project at a specific rate, forming the capacity-demand contract.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    workerId: str(),
-    roleTitle: str(),
-    allocatedHours: dbl(),
-    utilizationPercent: dbl(),
-    assignedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    personName: str(),
+    rateCardId: str(),
+    effectiveFrom: ts(),
+    effectiveTo: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTehaiTimeEntry = defineObject({
+  apiName: "TehaiTimeEntry",
+  displayName: "Time Entry",
+  pluralDisplayName: "Time Entrys",
+  description: "A single unit of worked time against a project, subject to approval before invoicing.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    hoursWorked: dbl(),
+    isApproved: bool(),
+    entryDate: ts(),
+    notes: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTehaiInvoiceDraft = defineObject({
+  apiName: "TehaiInvoiceDraft",
+  displayName: "Invoice Draft",
+  pluralDisplayName: "Invoice Drafts",
+  description: "A draft invoice assembled from approved time entries, held until the governor commits or holds it.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    totalAmount: dbl(),
+    taxAmount: dbl(),
+    governorVerdict: str(),
+    draftedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objTehaiRateCard = defineObject({
+  apiName: "TehaiRateCard",
+  displayName: "Rate Card",
+  pluralDisplayName: "Rate Cards",
+  description: "A pricing schedule defining hourly rates by role or seniority level.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    rateTier: str(),
+    hourlyRate: dbl(),
+    isCurrent: bool(),
+    effectiveFrom: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -200,29 +255,32 @@ export const objTehaiStaffingAssignment = defineObject({
 
 export const objTehaiAuditLedgerEntry = defineObject({
   apiName: "TehaiAuditLedgerEntry",
-  displayName: "監査台帳記録",
-  pluralDisplayName: "監査台帳記録s",
-  description: "An append-only ledger record capturing every governor decision, handoff, and mutation for full traceability.",
+  displayName: "Audit Ledger Entry",
+  pluralDisplayName: "Audit Ledger Entrys",
+  description: "An append-only record of every governance decision, action, and state transition.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    eventType: str(),
+    actionName: str(),
     actorId: str(),
-    payloadHash: str(),
-    recordedAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    occurredAt: ts(),
+    payloadDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProjectTimeEntries = defineLink({
-  apiName: "projectTimeEntries",
+export const linkProjectHasTimeEntry = defineLink({
+  apiName: "projectHasTimeEntry",
   one: {
     object: objTehaiProject,
     metadata: {
@@ -244,54 +302,8 @@ export const linkProjectTimeEntries = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProjectInvoiceDrafts = defineLink({
-  apiName: "projectInvoiceDrafts",
-  one: {
-    object: objTehaiProject,
-    metadata: {
-      apiName: "invoiceDrafts",
-      displayName: "invoiceDrafts",
-      pluralDisplayName: "invoiceDrafts",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTehaiInvoiceDraft,
-    metadata: {
-      apiName: "project",
-      displayName: "project",
-      pluralDisplayName: "project",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkTimeEntryRateCards = defineLink({
-  apiName: "timeEntryRateCards",
-  one: {
-    object: objTehaiTimeEntry,
-    metadata: {
-      apiName: "rateCard",
-      displayName: "rateCard",
-      pluralDisplayName: "rateCard",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objTehaiRateCard,
-    metadata: {
-      apiName: "timeEntries",
-      displayName: "timeEntries",
-      pluralDisplayName: "timeEntries",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProjectStaffingAssignments = defineLink({
-  apiName: "projectStaffingAssignments",
+export const linkProjectHasStaffingAssignment = defineLink({
+  apiName: "projectHasStaffingAssignment",
   one: {
     object: objTehaiProject,
     metadata: {
@@ -313,14 +325,60 @@ export const linkProjectStaffingAssignments = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkInvoiceAuditEntries = defineLink({
-  apiName: "invoiceAuditEntries",
+export const linkStaffingAssignmentUsesRateCard = defineLink({
+  apiName: "staffingAssignmentUsesRateCard",
+  one: {
+    object: objTehaiStaffingAssignment,
+    metadata: {
+      apiName: "rateCard",
+      displayName: "rateCard",
+      pluralDisplayName: "rateCard",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTehaiRateCard,
+    metadata: {
+      apiName: "staffingAssignments",
+      displayName: "staffingAssignments",
+      pluralDisplayName: "staffingAssignments",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkTimeEntryFeedsInvoiceDraft = defineLink({
+  apiName: "timeEntryFeedsInvoiceDraft",
+  one: {
+    object: objTehaiTimeEntry,
+    metadata: {
+      apiName: "invoiceDrafts",
+      displayName: "invoiceDrafts",
+      pluralDisplayName: "invoiceDrafts",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTehaiInvoiceDraft,
+    metadata: {
+      apiName: "timeEntry",
+      displayName: "timeEntry",
+      pluralDisplayName: "timeEntry",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkInvoiceDraftRecordedInLedger = defineLink({
+  apiName: "invoiceDraftRecordedInLedger",
   one: {
     object: objTehaiInvoiceDraft,
     metadata: {
-      apiName: "auditEntries",
-      displayName: "auditEntries",
-      pluralDisplayName: "auditEntries",
+      apiName: "ledgerEntries",
+      displayName: "ledgerEntries",
+      pluralDisplayName: "ledgerEntries",
       visibility: "NORMAL",
     },
   },
@@ -336,36 +394,63 @@ export const linkInvoiceAuditEntries = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionDraftInvoiceFromApprovedTime = defineCreateObjectAction({
-  objectType: objTehaiInvoiceDraft,
-  apiName: "draft-invoice-from-approved-time",
-  displayName: "Draft Invoice",
-  description: "Generate an invoice draft from all approved time entries for a project using the PSA capability library.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    invoiceNumber: reqStr(),
-    totalAmount: reqDbl(),
-    taxAmount: reqDbl(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "tehaiProfessionalServicesToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "tehaiProfessionalServicesGovernedRecords",
+      displayName: "tehaiProfessionalServicesGovernedRecords",
+      pluralDisplayName: "tehaiProfessionalServicesGovernedRecords",
+      visibility: "NORMAL",
+    },
   },
+  toMany: {
+    object: objTehaiProject,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
 });
 
-export const actionGovernorReviewInvoice = defineCreateObjectAction({
-  objectType: objTehaiInvoiceDraft,
-  apiName: "governor-review-invoice",
-  displayName: "Governor Review",
-  description: "Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.",
+export const linkToCanonicalParent = defineLink({
+  apiName: "tehaiProfessionalServicesToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "tehaiProfessionalServicesDomainItems",
+      displayName: "tehaiProfessionalServicesDomainItems",
+      pluralDisplayName: "tehaiProfessionalServicesDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTehaiProject,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionApproveTimeEntry = defineCreateObjectAction({
+  objectType: objTehaiTimeEntry,
+  apiName: "approve-time-entry",
+  displayName: "Approve Time Entry",
+  description: "Marks a time entry as approved, making it eligible for inclusion in an invoice draft.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    invoiceNumber: reqStr(),
-    totalAmount: reqDbl(),
-    taxAmount: reqDbl(),
+    hoursWorked: reqDbl(),
+    isApproved: reqBool(),
+    entryDate: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -377,14 +462,14 @@ export const actionGovernorReviewInvoice = defineCreateObjectAction({
 export const actionAssignPersonToProject = defineCreateObjectAction({
   objectType: objTehaiStaffingAssignment,
   apiName: "assign-person-to-project",
-  displayName: "Staff Assignment",
-  description: "Allocate a person to a project role, checking capacity against demand via the shiwake module.",
+  displayName: "Assign Person to Project",
+  description: "Creates a staffing assignment linking a person to a project at a given rate card.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    workerId: reqStr(),
-    roleTitle: reqStr(),
-    allocatedHours: reqDbl(),
+    personName: reqStr(),
+    rateCardId: reqStr(),
+    effectiveFrom: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -393,17 +478,36 @@ export const actionAssignPersonToProject = defineCreateObjectAction({
   },
 });
 
-export const actionApproveTimeEntry = defineCreateObjectAction({
-  objectType: objTehaiTimeEntry,
-  apiName: "approve-time-entry",
-  displayName: "Approve Time Entry",
-  description: "Mark a time entry as approved, making it eligible for inclusion in invoice drafting.",
+export const actionDraftInvoiceFromApprovedTime = defineCreateObjectAction({
+  objectType: objTehaiInvoiceDraft,
+  apiName: "draft-invoice-from-approved-time",
+  displayName: "Draft Invoice from Approved Time",
+  description: "Assembles an invoice draft from all approved time entries for a project, computing totals and tax.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    workerId: reqStr(),
-    hoursWorked: reqDbl(),
-    rateCardId: reqStr(),
+    totalAmount: reqDbl(),
+    taxAmount: reqDbl(),
+    governorVerdict: reqStr(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionGovernorReviewInvoice = defineCreateObjectAction({
+  objectType: objTehaiInvoiceDraft,
+  apiName: "governor-review-invoice",
+  displayName: "Governor Review Invoice",
+  description: "Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    totalAmount: reqDbl(),
+    taxAmount: reqDbl(),
+    governorVerdict: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -415,14 +519,14 @@ export const actionApproveTimeEntry = defineCreateObjectAction({
 export const actionAppendAuditLedgerEntry = defineCreateObjectAction({
   objectType: objTehaiAuditLedgerEntry,
   apiName: "append-audit-ledger-entry",
-  displayName: "Append Ledger Entry",
-  description: "Append an immutable record to the audit ledger capturing a governance event.",
+  displayName: "Append Audit Ledger Entry",
+  description: "Appends an immutable record to the audit ledger capturing an action, actor, and payload digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    eventType: reqStr(),
+    actionName: reqStr(),
     actorId: reqStr(),
-    payloadHash: reqStr(),
+    occurredAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

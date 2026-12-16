@@ -17,15 +17,18 @@ import type {
 
 export namespace TehaiAuditLedgerEntry {
   export type PropertyKeys =
+    | 'actionName'
     | 'actorId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'eventType'
     | 'executionMode'
     | 'governanceStatus'
-    | 'payloadHash'
-    | 'recordedAt'
+    | 'occurredAt'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -37,9 +40,21 @@ export namespace TehaiAuditLedgerEntry {
     /**
      *   property status: active
      *
+     *   display name: 'ActionName'
+     */
+    readonly actionName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ActorId'
      */
     readonly actorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,12 +76,6 @@ export namespace TehaiAuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'EventType'
-     */
-    readonly eventType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -79,15 +88,27 @@ export namespace TehaiAuditLedgerEntry {
     /**
      *   property status: active
      *
-     *   display name: 'PayloadHash'
+     *   display name: 'OccurredAt'
      */
-    readonly payloadHash: $PropType['string'] | undefined;
+    readonly occurredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface TehaiAuditLedgerEntry extends $ObjectTypeDefinition {
     strictProps: TehaiAuditLedgerEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiAuditLedgerEntry';
-    description: 'An append-only ledger record capturing every governor decision, handoff, and mutation for full traceability.';
-    displayName: '監査台帳記録';
+    description: 'An append-only record of every governance decision, action, and state transition.';
+    displayName: 'Audit Ledger Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +160,10 @@ export interface TehaiAuditLedgerEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       invoiceDraft: $ObjectMetadata.Link<TehaiInvoiceDraft, false>;
@@ -154,9 +175,21 @@ export interface TehaiAuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ActionName'
+       */
+      actionName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ActorId'
        */
       actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,12 +211,6 @@ export interface TehaiAuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EventType'
-       */
-      eventType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -196,15 +223,27 @@ export interface TehaiAuditLedgerEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PayloadHash'
+       *   display name: 'OccurredAt'
        */
-      payloadHash: $PropertyDef<'string', 'nullable', 'single'>;
+      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

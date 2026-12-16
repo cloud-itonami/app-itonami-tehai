@@ -2,8 +2,8 @@
   "actionTypes": {
     "append-audit-ledger-entry": {
       "apiName": "append-audit-ledger-entry",
-      "description": "Append an immutable record to the audit ledger capturing a governance event.",
-      "displayName": "Append Ledger Entry",
+      "description": "Appends an immutable record to the audit ledger capturing an action, actor, and payload digest.",
+      "displayName": "Append Audit Ledger Entry",
       "operations": [
         {
           "objectTypeApiName": "TehaiAuditLedgerEntry",
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "actionName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ActionName",
+          "required": true,
+          "typeClasses": []
+        },
         "actorId": {
           "dataType": {
             "type": "string"
@@ -18,6 +27,15 @@
           "description": "",
           "displayName": "ActorId",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,15 +62,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventType",
           "required": true,
           "typeClasses": []
         },
@@ -118,21 +127,39 @@
             }
           }
         },
-        "payloadHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PayloadHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "recordedAt": {
+        "occurredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "OccurredAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "payloadDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PayloadDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -160,7 +187,7 @@
     },
     "approve-time-entry": {
       "apiName": "approve-time-entry",
-      "description": "Mark a time entry as approved, making it eligible for inclusion in invoice drafting.",
+      "description": "Marks a time entry as approved, making it eligible for inclusion in an invoice draft.",
       "displayName": "Approve Time Entry",
       "operations": [
         {
@@ -169,12 +196,12 @@
         }
       ],
       "parameters": {
-        "approvalState": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovalState",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -202,6 +229,15 @@
           },
           "description": "",
           "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "entryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EntryDate",
           "required": true,
           "typeClasses": []
         },
@@ -276,22 +312,40 @@
           "required": true,
           "typeClasses": []
         },
-        "loggedAt": {
+        "isApproved": {
           "dataType": {
-            "type": "timestamp"
+            "type": "boolean"
           },
           "description": "",
-          "displayName": "LoggedAt",
-          "required": false,
+          "displayName": "IsApproved",
+          "required": true,
           "typeClasses": []
         },
-        "rateCardId": {
+        "notes": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RateCardId",
-          "required": true,
+          "displayName": "Notes",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -311,15 +365,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "workerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkerId",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.approve-time-entry",
@@ -327,8 +372,8 @@
     },
     "assign-person-to-project": {
       "apiName": "assign-person-to-project",
-      "description": "Allocate a person to a project role, checking capacity against demand via the shiwake module.",
-      "displayName": "Staff Assignment",
+      "description": "Creates a staffing assignment linking a person to a project at a given rate card.",
+      "displayName": "Assign Person to Project",
       "operations": [
         {
           "objectTypeApiName": "TehaiStaffingAssignment",
@@ -336,21 +381,12 @@
         }
       ],
       "parameters": {
-        "allocatedHours": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "AllocatedHours",
-          "required": true,
-          "typeClasses": []
-        },
-        "assignedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "AssignedAt",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -361,6 +397,24 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "effectiveFrom": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveFrom",
+          "required": true,
+          "typeClasses": []
+        },
+        "effectiveTo": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EffectiveTo",
+          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -443,13 +497,40 @@
             }
           }
         },
-        "roleTitle": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoleTitle",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "personName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PersonName",
           "required": true,
+          "typeClasses": []
+        },
+        "rateCardId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RateCardId",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -461,30 +542,12 @@
           "required": false,
           "typeClasses": []
         },
-        "utilizationPercent": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "UtilizationPercent",
-          "required": false,
-          "typeClasses": []
-        },
         "validationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        },
-        "workerId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WorkerId",
           "required": true,
           "typeClasses": []
         }
@@ -494,8 +557,8 @@
     },
     "draft-invoice-from-approved-time": {
       "apiName": "draft-invoice-from-approved-time",
-      "description": "Generate an invoice draft from all approved time entries for a project using the PSA capability library.",
-      "displayName": "Draft Invoice",
+      "description": "Assembles an invoice draft from all approved time entries for a project, computing totals and tax.",
+      "displayName": "Draft Invoice from Approved Time",
       "operations": [
         {
           "objectTypeApiName": "TehaiInvoiceDraft",
@@ -503,6 +566,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -607,16 +679,25 @@
           },
           "description": "",
           "displayName": "GovernorVerdict",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "invoiceNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvoiceNumber",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "taxAmount": {
@@ -661,8 +742,8 @@
     },
     "governor-review-invoice": {
       "apiName": "governor-review-invoice",
-      "description": "Submit an invoice draft to the independent governor for commit, approve, or HOLD verdict.",
-      "displayName": "Governor Review",
+      "description": "Invokes the independent governor to review a draft invoice and return a verdict of commit, approve, or HOLD.",
+      "displayName": "Governor Review Invoice",
       "operations": [
         {
           "objectTypeApiName": "TehaiInvoiceDraft",
@@ -670,6 +751,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -774,16 +864,25 @@
           },
           "description": "",
           "displayName": "GovernorVerdict",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
-        "invoiceNumber": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "InvoiceNumber",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "taxAmount": {
@@ -829,117 +928,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-tehai under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "TehaiAuditLedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -952,7 +1043,7 @@
           "cardinality": "ONE",
           "displayName": "invoiceDraft",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TehaiInvoiceDraft.invoice-audit-entries.TehaiAuditLedgerEntry",
+          "linkTypeRid": "ri.TehaiInvoiceDraft.invoice-draft-recorded-in-ledger.TehaiAuditLedgerEntry",
           "objectTypeApiName": "TehaiInvoiceDraft",
           "status": "ACTIVE"
         }
@@ -961,8 +1052,8 @@
         "aliases": [],
         "apiName": "TehaiAuditLedgerEntry",
         "datasources": [],
-        "description": "An append-only ledger record capturing every governor decision, handoff, and mutation for full traceability.",
-        "displayName": "監査台帳記録",
+        "description": "An append-only record of every governance decision, action, and state transition.",
+        "displayName": "Audit Ledger Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -971,12 +1062,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "actionName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ActionName",
+            "rid": "ri.TehaiAuditLedgerEntry.actionName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "actorId": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ActorId",
             "rid": "ri.TehaiAuditLedgerEntry.actorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiAuditLedgerEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1019,18 +1134,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eventType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EventType",
-            "rid": "ri.TehaiAuditLedgerEntry.eventType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1055,24 +1158,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "occurredAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.TehaiAuditLedgerEntry.payloadHash",
+            "displayName": "OccurredAt",
+            "rid": "ri.TehaiAuditLedgerEntry.occurredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.TehaiAuditLedgerEntry.recordedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiAuditLedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.TehaiAuditLedgerEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiAuditLedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1113,7 +1240,7 @@
     "TehaiInvoiceDraft": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1122,19 +1249,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "project",
+          "apiName": "timeEntry",
           "cardinality": "ONE",
-          "displayName": "project",
+          "displayName": "timeEntry",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TehaiProject.project-invoice-drafts.TehaiInvoiceDraft",
-          "objectTypeApiName": "TehaiProject",
+          "linkTypeRid": "ri.TehaiTimeEntry.time-entry-feeds-invoice-draft.TehaiInvoiceDraft",
+          "objectTypeApiName": "TehaiTimeEntry",
           "status": "ACTIVE"
         },
         {
-          "apiName": "auditEntries",
+          "apiName": "ledgerEntries",
           "cardinality": "MANY",
-          "displayName": "auditEntries",
-          "linkTypeRid": "ri.TehaiInvoiceDraft.invoice-audit-entries.TehaiAuditLedgerEntry",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.TehaiInvoiceDraft.invoice-draft-recorded-in-ledger.TehaiAuditLedgerEntry",
           "objectTypeApiName": "TehaiAuditLedgerEntry",
           "status": "ACTIVE"
         }
@@ -1143,8 +1270,8 @@
         "aliases": [],
         "apiName": "TehaiInvoiceDraft",
         "datasources": [],
-        "description": "A draft invoice produced by the TehaiAdvisor from approved time entries, subject to governor review before release.",
-        "displayName": "請求書草案",
+        "description": "A draft invoice assembled from approved time entries, held until the governor commits or holds it.",
+        "displayName": "Invoice Draft",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1153,6 +1280,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiInvoiceDraft.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1237,12 +1376,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "invoiceNumber": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InvoiceNumber",
-            "rid": "ri.TehaiInvoiceDraft.invoiceNumber",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiInvoiceDraft.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiInvoiceDraft.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1307,7 +1458,7 @@
     "TehaiProject": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1319,24 +1470,34 @@
           "apiName": "timeEntries",
           "cardinality": "MANY",
           "displayName": "timeEntries",
-          "linkTypeRid": "ri.TehaiProject.project-time-entries.TehaiTimeEntry",
+          "linkTypeRid": "ri.TehaiProject.project-has-time-entry.TehaiTimeEntry",
           "objectTypeApiName": "TehaiTimeEntry",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "invoiceDrafts",
-          "cardinality": "MANY",
-          "displayName": "invoiceDrafts",
-          "linkTypeRid": "ri.TehaiProject.project-invoice-drafts.TehaiInvoiceDraft",
-          "objectTypeApiName": "TehaiInvoiceDraft",
           "status": "ACTIVE"
         },
         {
           "apiName": "staffingAssignments",
           "cardinality": "MANY",
           "displayName": "staffingAssignments",
-          "linkTypeRid": "ri.TehaiProject.project-staffing-assignments.TehaiStaffingAssignment",
+          "linkTypeRid": "ri.TehaiProject.project-has-staffing-assignment.TehaiStaffingAssignment",
           "objectTypeApiName": "TehaiStaffingAssignment",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tehai-professional-services-to-repository-anchor.TehaiProject",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tehai-professional-services-to-canonical-parent.TehaiProject",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1344,8 +1505,8 @@
         "aliases": [],
         "apiName": "TehaiProject",
         "datasources": [],
-        "description": "A professional-services engagement that groups time entries, staffing assignments, and invoice drafts under a single governed scope.",
-        "displayName": "手配案件",
+        "description": "A billable engagement that groups time entries, staffing assignments, and invoices under a single scope.",
+        "displayName": "Project",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1366,12 +1527,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "clientOrganization": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ClientOrganization",
-            "rid": "ri.TehaiProject.clientOrganization",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiProject.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1438,6 +1599,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.TehaiProject.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiProject.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "projectName": {
             "dataType": {
               "type": "string"
@@ -1450,12 +1635,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.TehaiProject.status",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiProject.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1496,7 +1681,7 @@
     "TehaiRateCard": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1505,12 +1690,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "timeEntries",
+          "apiName": "staffingAssignments",
           "cardinality": "ONE",
-          "displayName": "timeEntries",
+          "displayName": "staffingAssignments",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TehaiTimeEntry.time-entry-rate-cards.TehaiRateCard",
-          "objectTypeApiName": "TehaiTimeEntry",
+          "linkTypeRid": "ri.TehaiStaffingAssignment.staffing-assignment-uses-rate-card.TehaiRateCard",
+          "objectTypeApiName": "TehaiStaffingAssignment",
           "status": "ACTIVE"
         }
       ],
@@ -1518,8 +1703,8 @@
         "aliases": [],
         "apiName": "TehaiRateCard",
         "datasources": [],
-        "description": "A rate card defining hourly billing rates by role and seniority, used by the PSA capability library for cost and margin arithmetic.",
-        "displayName": "単価表",
+        "description": "A pricing schedule defining hourly rates by role or seniority level.",
+        "displayName": "Rate Card",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1528,6 +1713,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiRateCard.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1546,18 +1743,6 @@
             },
             "displayName": "EffectiveFrom",
             "rid": "ri.TehaiRateCard.effectiveFrom",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "effectiveTo": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "EffectiveTo",
-            "rid": "ri.TehaiRateCard.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1624,12 +1809,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roleLevel": {
+          "isCurrent": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCurrent",
+            "rid": "ri.TehaiRateCard.isCurrent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoleLevel",
-            "rid": "ri.TehaiRateCard.roleLevel",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiRateCard.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rateTier": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RateTier",
+            "rid": "ri.TehaiRateCard.rateTier",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiRateCard.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1670,7 +1891,7 @@
     "TehaiStaffingAssignment": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1683,8 +1904,16 @@
           "cardinality": "ONE",
           "displayName": "project",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TehaiProject.project-staffing-assignments.TehaiStaffingAssignment",
+          "linkTypeRid": "ri.TehaiProject.project-has-staffing-assignment.TehaiStaffingAssignment",
           "objectTypeApiName": "TehaiProject",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "rateCard",
+          "cardinality": "MANY",
+          "displayName": "rateCard",
+          "linkTypeRid": "ri.TehaiStaffingAssignment.staffing-assignment-uses-rate-card.TehaiRateCard",
+          "objectTypeApiName": "TehaiRateCard",
           "status": "ACTIVE"
         }
       ],
@@ -1692,8 +1921,8 @@
         "aliases": [],
         "apiName": "TehaiStaffingAssignment",
         "datasources": [],
-        "description": "An assignment of a person to a project role, balancing capacity against demand as governed by the shiwake module.",
-        "displayName": "配置決定",
+        "description": "Links a person to a project at a specific rate, forming the capacity-demand contract.",
+        "displayName": "Staffing Assignment",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1702,24 +1931,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "allocatedHours": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "AllocatedHours",
-            "rid": "ri.TehaiStaffingAssignment.allocatedHours",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "assignedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "AssignedAt",
-            "rid": "ri.TehaiStaffingAssignment.assignedAt",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiStaffingAssignment.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1732,6 +1949,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.TehaiStaffingAssignment.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveFrom": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveFrom",
+            "rid": "ri.TehaiStaffingAssignment.effectiveFrom",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "effectiveTo": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EffectiveTo",
+            "rid": "ri.TehaiStaffingAssignment.effectiveTo",
             "status": {
               "type": "active"
             },
@@ -1786,12 +2027,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roleTitle": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoleTitle",
-            "rid": "ri.TehaiStaffingAssignment.roleTitle",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiStaffingAssignment.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonName",
+            "rid": "ri.TehaiStaffingAssignment.personName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "rateCardId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RateCardId",
+            "rid": "ri.TehaiStaffingAssignment.rateCardId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiStaffingAssignment.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1810,36 +2087,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "utilizationPercent": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "UtilizationPercent",
-            "rid": "ri.TehaiStaffingAssignment.utilizationPercent",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "validationDigest": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ValidationDigest",
             "rid": "ri.TehaiStaffingAssignment.validationDigest",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "workerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkerId",
-            "rid": "ri.TehaiStaffingAssignment.workerId",
             "status": {
               "type": "active"
             },
@@ -1856,7 +2109,7 @@
     "TehaiTimeEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1869,16 +2122,16 @@
           "cardinality": "ONE",
           "displayName": "project",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TehaiProject.project-time-entries.TehaiTimeEntry",
+          "linkTypeRid": "ri.TehaiProject.project-has-time-entry.TehaiTimeEntry",
           "objectTypeApiName": "TehaiProject",
           "status": "ACTIVE"
         },
         {
-          "apiName": "rateCard",
+          "apiName": "invoiceDrafts",
           "cardinality": "MANY",
-          "displayName": "rateCard",
-          "linkTypeRid": "ri.TehaiTimeEntry.time-entry-rate-cards.TehaiRateCard",
-          "objectTypeApiName": "TehaiRateCard",
+          "displayName": "invoiceDrafts",
+          "linkTypeRid": "ri.TehaiTimeEntry.time-entry-feeds-invoice-draft.TehaiInvoiceDraft",
+          "objectTypeApiName": "TehaiInvoiceDraft",
           "status": "ACTIVE"
         }
       ],
@@ -1886,8 +2139,8 @@
         "aliases": [],
         "apiName": "TehaiTimeEntry",
         "datasources": [],
-        "description": "An approved time record against a project, serving as the raw input for invoice drafting and margin calculation.",
-        "displayName": "工数記録",
+        "description": "A single unit of worked time against a project, subject to approval before invoicing.",
+        "displayName": "Time Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1896,12 +2149,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvalState": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovalState",
-            "rid": "ri.TehaiTimeEntry.approvalState",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TehaiTimeEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1944,6 +2197,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entryDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EntryDate",
+            "rid": "ri.TehaiTimeEntry.entryDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1980,24 +2245,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "loggedAt": {
+          "isApproved": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "LoggedAt",
-            "rid": "ri.TehaiTimeEntry.loggedAt",
+            "displayName": "IsApproved",
+            "rid": "ri.TehaiTimeEntry.isApproved",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rateCardId": {
+          "notes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RateCardId",
-            "rid": "ri.TehaiTimeEntry.rateCardId",
+            "displayName": "Notes",
+            "rid": "ri.TehaiTimeEntry.notes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TehaiTimeEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TehaiTimeEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2027,18 +2316,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "workerId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WorkerId",
-            "rid": "ri.TehaiTimeEntry.workerId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TehaiTimeEntry",
@@ -2046,54 +2323,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tehaiProfessionalServicesGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "tehaiProfessionalServicesGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.tehai-professional-services-to-repository-anchor.TehaiProject",
+          "objectTypeApiName": "TehaiProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "tehaiProfessionalServicesDomainItems",
+          "cardinality": "MANY",
+          "displayName": "tehaiProfessionalServicesDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.tehai-professional-services-to-canonical-parent.TehaiProject",
+          "objectTypeApiName": "TehaiProject",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiTehai",
-    "description": "Governed ontology for arranging people on work, drafting invoices, and auditing every financial commitment through an independent governor before release.",
+    "description": "Governed ontology for arranging staffing, tracking time, and issuing invoices through an independent governor with an append-only audit ledger.",
     "displayName": "Tehai — Professional Services Automation",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-tehai-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

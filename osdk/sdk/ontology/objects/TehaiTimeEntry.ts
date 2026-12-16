@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { TehaiProject } from './TehaiProject.js';
-import type { TehaiRateCard } from './TehaiRateCard.js';
+import type { TehaiInvoiceDraft } from './TehaiInvoiceDraft.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,31 +18,33 @@ import type {
 
 export namespace TehaiTimeEntry {
   export type PropertyKeys =
-    | 'approvalState'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'entryDate'
     | 'executionMode'
     | 'governanceStatus'
     | 'hoursWorked'
-    | 'loggedAt'
-    | 'rateCardId'
+    | 'isApproved'
+    | 'notes'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'workerId';
+    | 'validationDigest';
 
   export interface Links {
+    readonly invoiceDrafts: TehaiInvoiceDraft.ObjectSet;
     readonly project: $SingleLinkAccessor<TehaiProject>;
-    readonly rateCard: TehaiRateCard.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalState'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalState: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,6 +66,12 @@ export namespace TehaiTimeEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntryDate'
+     */
+    readonly entryDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,15 +90,27 @@ export namespace TehaiTimeEntry {
     /**
      *   property status: active
      *
-     *   display name: 'LoggedAt'
+     *   display name: 'IsApproved'
      */
-    readonly loggedAt: $PropType['timestamp'] | undefined;
+    readonly isApproved: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RateCardId'
+     *   display name: 'Notes'
      */
-    readonly rateCardId: $PropType['string'] | undefined;
+    readonly notes: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -103,12 +123,6 @@ export namespace TehaiTimeEntry {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WorkerId'
-     */
-    readonly workerId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,8 +153,8 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
     strictProps: TehaiTimeEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiTimeEntry';
-    description: 'An approved time record against a project, serving as the raw input for invoice drafting and margin calculation.';
-    displayName: '工数記録';
+    description: 'A single unit of worked time against a project, subject to approval before invoicing.';
+    displayName: 'Time Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +162,14 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      invoiceDrafts: $ObjectMetadata.Link<TehaiInvoiceDraft, true>;
       project: $ObjectMetadata.Link<TehaiProject, false>;
-      rateCard: $ObjectMetadata.Link<TehaiRateCard, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +178,9 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalState'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalState: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,6 +202,12 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryDate'
+       */
+      entryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -206,15 +226,27 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LoggedAt'
+       *   display name: 'IsApproved'
        */
-      loggedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isApproved: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RateCardId'
+       *   display name: 'Notes'
        */
-      rateCardId: $PropertyDef<'string', 'nullable', 'single'>;
+      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -227,12 +259,6 @@ export interface TehaiTimeEntry extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WorkerId'
-       */
-      workerId: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TehaiTimeEntry';
     status: 'ACTIVE';

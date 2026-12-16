@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { TehaiProject } from './TehaiProject.js';
+import type { TehaiTimeEntry } from './TehaiTimeEntry.js';
 import type { TehaiAuditLedgerEntry } from './TehaiAuditLedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -18,6 +18,7 @@ import type {
 
 export namespace TehaiInvoiceDraft {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'draftedAt'
     | 'egressPermitted'
@@ -25,18 +26,25 @@ export namespace TehaiInvoiceDraft {
     | 'executionMode'
     | 'governanceStatus'
     | 'governorVerdict'
-    | 'invoiceNumber'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'taxAmount'
     | 'totalAmount'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditEntries: TehaiAuditLedgerEntry.ObjectSet;
-    readonly project: $SingleLinkAccessor<TehaiProject>;
+    readonly ledgerEntries: TehaiAuditLedgerEntry.ObjectSet;
+    readonly timeEntry: $SingleLinkAccessor<TehaiTimeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -82,9 +90,15 @@ export namespace TehaiInvoiceDraft {
     /**
      *   property status: active
      *
-     *   display name: 'InvoiceNumber'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly invoiceNumber: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +153,8 @@ export interface TehaiInvoiceDraft extends $ObjectTypeDefinition {
     strictProps: TehaiInvoiceDraft.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TehaiInvoiceDraft';
-    description: 'A draft invoice produced by the TehaiAdvisor from approved time entries, subject to governor review before release.';
-    displayName: '請求書草案';
+    description: 'A draft invoice assembled from approved time entries, held until the governor commits or holds it.';
+    displayName: 'Invoice Draft';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,19 +162,25 @@ export interface TehaiInvoiceDraft extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditEntries: $ObjectMetadata.Link<TehaiAuditLedgerEntry, true>;
-      project: $ObjectMetadata.Link<TehaiProject, false>;
+      ledgerEntries: $ObjectMetadata.Link<TehaiAuditLedgerEntry, true>;
+      timeEntry: $ObjectMetadata.Link<TehaiTimeEntry, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -206,9 +226,15 @@ export interface TehaiInvoiceDraft extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InvoiceNumber'
+       *   display name: 'OntologyVerificationState'
        */
-      invoiceNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
